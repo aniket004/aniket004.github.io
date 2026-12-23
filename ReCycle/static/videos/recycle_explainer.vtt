@@ -1,0 +1,116 @@
+WEBVTT
+
+00:02.400 --> 00:07.060
+This robot learned to put an apple in a bowl from about a hundred demonstrations.
+
+00:07.110 --> 00:09.758
+A person teleoperated every one of them.
+
+00:09.808 --> 00:16.146
+That is how most robot policies learn today: by copying demonstrations that record every action.
+
+00:16.196 --> 00:19.731
+It works, but the data is slow and expensive to collect.
+
+00:20.583 --> 00:22.689
+Video is much easier to find.
+
+00:22.739 --> 00:29.005
+Simulators, other robots, and human hands all show objects being pushed, lifted, and dropped.
+
+00:29.055 --> 00:33.750
+But that footage has no action labels, and a policy needs actions to learn.
+
+00:33.800 --> 00:38.224
+So we ask: how can video without actions teach a robot what to do?
+
+00:39.083 --> 00:41.601
+One common answer is pseudo-labeling.
+
+00:41.651 --> 00:49.086
+A separate model guesses the missing actions, the guesses are frozen, and the policy trains on them, mistakes included.
+
+00:49.136 --> 00:51.542
+Another is to predict future frames.
+
+00:51.592 --> 00:56.605
+That uses plenty of video, but the model is free to ignore the action entirely.
+
+00:57.483 --> 01:04.187
+ReCycle starts from a rule in classical control: the action that explains a change must also produce it.
+
+01:04.237 --> 01:06.124
+Take two frames from a video.
+
+01:06.174 --> 01:10.613
+An inverse pass infers a latent action that explains what changed.
+
+01:10.663 --> 01:15.937
+A forward pass takes the first frame and that action, and has to rebuild the second frame.
+
+01:15.987 --> 01:20.129
+The gap between the rebuilt frame and the real one is the training signal.
+
+01:20.179 --> 01:24.963
+It flows back through both passes, into the same network that drives the robot.
+
+01:25.817 --> 01:29.642
+Switched on from the very first step, this makes the policy worse.
+
+01:29.692 --> 01:33.855
+In simulation, success falls from seventy-four percent to forty.
+
+01:33.905 --> 01:35.699
+Two fixes turn that around.
+
+01:35.749 --> 01:42.039
+The first is a warm start. Train on demonstrations alone, and add the cycle only near the end.
+
+01:42.089 --> 01:48.848
+The second is latent mixup. Blend each video frame with a robot frame, and leave the action untouched.
+
+01:48.898 --> 01:53.216
+With a small reweighting on top, success reaches seventy-nine percent.
+
+01:54.083 --> 01:59.752
+The same recipe plugs into three different policies, and none of them changes at run time.
+
+01:59.802 --> 02:05.237
+We tested on full benchmark suites, with fifty episodes per task and three seeds.
+
+02:05.287 --> 02:08.898
+Every comparison improves, by about two to five points.
+
+02:09.750 --> 02:14.001
+On a real robot, we ran each policy twenty times per task.
+
+02:14.051 --> 02:17.821
+Putting the apple in the bowl goes from sixty to eighty percent.
+
+02:17.871 --> 02:21.365
+Moving the cube to the patch, from fifty to sixty-five.
+
+02:21.415 --> 02:25.478
+And placing food in the basket, from fifty-five to seventy-five.
+
+02:25.528 --> 02:30.864
+Here, the extra video was the robot's own demonstrations, with the actions removed.
+
+02:31.717 --> 02:33.453
+Not every video helps.
+
+02:33.503 --> 02:40.073
+With physics-rich synthetic video, coffee and sink tasks gain the most, because they depend on contact.
+
+02:40.123 --> 02:44.716
+Stove tasks get worse. Turning a small knob looks nothing like that footage.
+
+02:44.766 --> 02:48.590
+What matters is whether the video shows the motion the task needs.
+
+02:49.450 --> 02:54.549
+ReCycle turns video without actions into supervision for robot policies.
+
+02:54.599 --> 02:58.520
+The paper, and every robot rollout, are on the project page.
+
