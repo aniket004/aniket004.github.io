@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReCycle project page</title>
+<meta name="claude:search" content="Project page for the robotics paper ReCycle, on training visuomotor diffusion policies on unlabeled video with cycle-consistency. Visitors watch real-robot rollouts next to a baseline, step through the method, and read charts of simulation and real-robot results. Yellow and white page with purple charts and video players; an academic paper website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ReCycle trains visuomotor diffusion policies on action-free video: an inferred action must be able to reproduce the transition it came from. ICLR 2027.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141218);--ink:light-dark(#17141f,#f1eef6);--soft:light-dark(#5a5566,#b3adbf);--line:light-dark(#dcd8e4,#37323f);--panel:light-dark(#f5f2fb,#1e1a26);--hero:#ffcb2e;--purple:light-dark(#5b3fc0,#a792ff);--grey:light-dark(#b9b4c4,#6b6577);--red:light-dark(#c23327,#ff8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1200px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.015em}h3{font-size:20px;line-height:1.25}
+p{max-width:68ch;margin:0 0 1em}a{color:inherit;text-underline-offset:3px}img,video{max-width:100%;height:auto;display:block}
+.note{font-size:14.5px;color:var(--soft)}.tint{background:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:clamp(28px,4vw,60px)}
+button,.btn{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 16px;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:6px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true],.btn.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:8px 10px 8px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero,.foot{background:var(--hero);--ink:#17141f;--bg:#fff;color:var(--ink)}.hero{padding-bottom:0}
+.hero h1{font-size:clamp(34px,5.2vw,60px);font-weight:800;letter-spacing:-.025em;max-width:19ch}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:58ch}
+.auth{font-weight:700;max-width:none;margin-bottom:.3em}.aff{font-size:15px;max-width:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 32px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:1200px;margin:0 auto}
+.strip figure{margin:0;position:relative}.strip video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#17141f}
+.strip figcaption{position:absolute;left:0;bottom:0;background:#17141f;color:#fff;font-size:14px;padding:5px 10px}
+@media(max-width:560px){.strip figcaption{font-size:13px;position:static}}
+</style>
+<header class="band hero"><div class="in">
+<h1>ReCycle: Training visuomotor diffusion policies on unlabeled data with cycle-consistency</h1>
+<p class="auth">Aniket Roy<sup>1</sup>, Yichi Zhang<sup>2</sup>, Van Thanh Le<sup>3</sup>, Sriram Narayanan<sup>4</sup>, Rajnish Gupta<sup>1</sup>, Ziyu Jiang<sup>1</sup>, Yu-Kai Huang<sup>1</sup>, Zaid Tasneem<sup>1</sup>, Manmohan Chandraker<sup>1,5</sup></p>
+<p class="aff"><sup>1</sup>NEC Laboratories America, <sup>2</sup>Stony Brook University, <sup>3</sup>Northeastern University, <sup>4</sup>Carnegie Mellon University, <sup>5</sup>University of California, San Diego. ICLR 2027.</p>
+<p class="lead">Robot policies learn from demonstrations with action labels, which are scarce. Video without actions is everywhere. ReCycle lets a policy learn from that video by asking one thing of every action it infers: played forward, it must reproduce the transition it came from.</p>
+<div class="acts"><a class="btn main" href="#rollouts">Watch the robot</a><a class="btn" id="paper-link" href="static/ReCycle_arxiv.pdf">Paper (PDF)</a><a class="btn" href="#method">Method</a><a class="btn" href="#results">Results</a><a class="btn" href="#cite">Cite</a></div>
+</div>
+<div class="strip">
+<figure><video src="static/videos/hero_apple.mp4" poster="static/images/hero_apple.jpg" autoplay muted loop playsinline aria-label="Robot arm places an apple in a black bowl"></video><figcaption>Apple into bowl, 8× speed</figcaption></figure>
+<figure><video src="static/videos/hero_cube.mp4" poster="static/images/hero_cube.jpg" autoplay muted loop playsinline aria-label="Robot arm places a yellow cube on a black patch"></video><figcaption>Cube onto patch, 8× speed</figcaption></figure>
+<figure><video src="static/videos/hero_food.mp4" poster="static/images/hero_food.jpg" autoplay muted loop playsinline aria-label="Robot arm places a food item in a wooden basket"></video><figcaption>Food into basket, 8× speed</figcaption></figure>
+</div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}.bar .sp{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:700px){.bar .sp{margin-left:0}}
+.play{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px}
+.play video{width:100%;aspect-ratio:868/480;background:#fff;border-radius:6px}
+.play h3{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px}.play h3 span{font-weight:500;color:var(--soft)}
+.cap{min-height:3em;margin:10px 0}.eps{display:flex;flex-wrap:wrap;gap:8px}.eps button{min-width:44px;justify-content:center}
+#ours .eps button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:var(--bg)}
+</style>
+<section class="band" id="rollouts"><div class="in">
+<h2>On a real robot, against its own baseline</h2>
+<p>A Hello Robot Stretch 3 runs three pick-and-place tasks from a language instruction. Both policies are Cosmos Policy models trained for 10k steps on the same roughly 100 demonstrations per task. ReCycle adds the cycle loss. Each clip shows the fixed camera, the gripper camera and the head camera in sync.</p>
+<div class="bar" role="group" aria-label="Task and playback"><span id="tasks" style="display:contents"></span><div class="sp"><button id="pp">Pause</button><span id="speeds" style="display:contents"></span></div></div>
+<p id="prompt"></p>
+<div class="play"><div id="ours"><h3>ReCycle <span></span></h3><video muted playsinline loop controls preload="metadata"></video><p class="cap"></p><div class="eps" role="group" aria-label="ReCycle episode"></div></div>
+<div id="cosmos"><h3>Cosmos Policy baseline <span></span></h3><video muted playsinline loop controls preload="metadata"></video><p class="cap"></p><div class="eps" role="group" aria-label="Baseline episode"></div></div></div>
+<p class="note" style="margin-top:20px">These are selected clips: successes for ReCycle and typical failures for the baseline. Clips side by side do not share a starting position. The success rates beside each name count all 20 trials.</p>
+</div></section>
+
+<style>
+.cyc{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin:26px 0 14px}
+.cyc>div{border:2px solid var(--purple);border-radius:10px;padding:18px;background:var(--bg)}.cyc>div.a{background:#ffcb2e;border-color:#ffcb2e;color:#17141f}
+.cyc>i{align-self:center;font-size:28px;font-weight:700;line-height:1;color:var(--purple);font-style:normal}.cyc math{font-size:19px;display:block;margin:10px 0}.cyc p{font-size:15.5px;margin:0}
+@media(max-width:820px){.cyc{grid-template-columns:1fr}.cyc>i{transform:rotate(90deg);justify-self:center}}
+.fig{margin:36px 0 0}.fig img{width:100%;border-radius:8px;background:#fff}.fig figcaption{margin-top:10px}
+</style>
+<section class="band tint" id="method"><div class="in">
+<h2>An action has to earn its keep</h2>
+<p>Many diffusion policies can already play three roles: act, predict the next frame, and infer the action between two frames. ReCycle makes the last two check each other on video that has no action labels.</p>
+<div class="cyc">
+<div><h3>Inverse pass</h3><p>From two frames, infer the action that explains the change.</p><math><mrow><msub><mover><mi>a</mi><mo>^</mo></mover><mi>t</mi></msub><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>,</mo><msub><mi>o</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></math></div><i aria-hidden="true">→</i>
+<div class="a"><h3>Latent action</h3><p>Not a robot command. Labeled demonstrations tie this same slot to the robot’s real actions.</p></div><i aria-hidden="true">→</i>
+<div><h3>Forward pass</h3><p>From the first frame and that action, rebuild the second frame.</p><math><mrow><msub><mover><mi>o</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>,</mo><msub><mover><mi>a</mi><mo>^</mo></mover><mi>t</mi></msub><mo>)</mo></mrow></math></div>
+</div>
+<p>The loss is the distance between the rebuilt and the real next frame, in latent space. Gradients run through both passes into the weights the policy uses. Pseudo-labeling freezes inferred actions before training, and plain video prediction can ignore them. Here the action is neither frozen nor optional.</p>
+<figure class="fig"><div class="scroll"><img style="min-width:680px" src="static/images/method.png" width="1980" height="836" alt="Method diagram: one shared network used as policy, inverse and forward model; slot-wise latent mixup; and the training schedule with a warm start" loading="lazy"></div><figcaption class="note">One network, three roles (a), slot-wise latent mixup (b), and the warm-start schedule (c). Figure 2 of the paper.</figcaption></figure>
+</div></section>
+
+<style>
+.hb{display:grid;grid-template-columns:minmax(120px,15em) 1fr;gap:4px 16px;align-items:center;margin:0 0 14px}
+.hb .l{font-size:15.5px;line-height:1.3}.hb .l small{display:block;color:var(--soft);font-size:13.5px}
+.b{display:flex;align-items:center;gap:8px;font-size:14.5px;font-variant-numeric:tabular-nums;margin:3px 0;white-space:nowrap}
+.b i{height:18px;background:var(--grey);border-radius:0 3px 3px 0;flex:none}.b.o i{background:var(--purple)}.b.o{font-weight:700}.b.n i{background:var(--red)}
+.key{display:flex;gap:20px;font-size:14.5px;margin:0 0 16px;flex-wrap:wrap}.key b{display:inline-block;width:14px;height:14px;background:var(--grey);margin-right:7px;vertical-align:-2px}.key .o b{background:var(--purple)}
+@media(max-width:520px){.hb{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="in two">
+<div><h2>Used naively, the video hurts</h2><p>Turning the cycle loss on from the first step drops RoboCasa success from 73.8% to 40.3%. The cycle and imitation gradients point in opposing directions early on (cosine −0.34), and the video looks nothing like the robot’s own camera.</p><p>Two fixes do most of the work. A <strong>warm start</strong> trains on demonstrations alone for the first 40k of 45k steps, after which the gradients agree (cosine 0.52). <strong>Slot-wise latent mixup</strong> blends video frames with robot frames and leaves the action slot untouched. A light reweighting of the labeled loss adds the last 0.7 points.</p></div>
+<div><h3>RoboCasa success rate as parts are added</h3><div id="abl"></div><p class="note">Cosmos Policy, 24 tasks, 10 episodes per task (Table 8).</p></div>
+</div></section>
+
+<section class="band tint" id="results"><div class="in">
+<h2>It helps three different backbones</h2>
+<p>ReCycle plugs into Cosmos Policy, Unified Video Action (UVA) and Video Policy. Each is compared only with itself, on the same demonstrations and training budget. Inference does not change.</p>
+<div class="key"><span><b></b>Baseline</span><span class="o"><b></b>With ReCycle</span></div>
+<div class="two"><div><h3>Full benchmark suites, success rate (%)</h3><div id="full"></div><p class="note">50 episodes per task, mean over 3 seeds, 2k unlabeled clips (Table 13).</p></div>
+<div><h3>Real robot, success rate (%)</h3><div id="real"></div><p class="note">20 trials per task, an average gain of 18.3 points (Table 7). On the robot, the action-free video is the task’s own demonstrations with the actions removed.</p></div></div>
+<h3 style="margin-top:34px">Smaller evaluations reported in the main text</h3>
+<div class="scroll"><table><thead><tr><th>Backbone</th><th>Benchmark</th><th>Scope</th><th>Baseline</th><th>+ ReCycle</th><th>Gain</th></tr></thead><tbody id="sub"></tbody></table></div>
+<p class="note" style="margin-top:12px">From Table 1. The three-task subsets and the 10-episode RoboCasa runs use different protocols from the full-suite chart, so absolute numbers and gains differ. Cosmos Policy and UVA gain no parameters; Video Policy needs a 1.93M-parameter layer to condition its video model on actions.</p>
+</div></section>
+
+<style>
+.dv{display:grid;grid-template-columns:7.5em 1fr;gap:12px;align-items:center;margin:6px 0;font-size:15.5px}.dv .t{position:relative;height:26px;border-left:0}
+.dv .t::before{content:"";position:absolute;left:38%;top:-3px;bottom:-3px;width:1.5px;background:var(--ink)}.dv i{position:absolute;top:3px;height:20px;background:var(--purple)}.dv i.n{background:var(--red)}
+.dv span{position:absolute;top:1px;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section class="band"><div class="in">
+<h2>What the video shows matters more than how much there is</h2>
+<div class="two"><div><h3>Change in success by RoboCasa task family (points)</h3><div id="div"></div><p class="note">ReCycle with 2k synthetic physics clips (PhyCo) against Cosmos Policy, 10 episodes per task (Table 3).</p></div>
+<div><p>PhyCo is full of contact, friction and deformation. Coffee and sink tasks depend on exactly that, and they gain most. Doors and microwaves are already covered by the demonstrations, so nothing changes. Stove knobs and drawers look nothing like the video, and there ReCycle makes the policy worse.</p>
+<h3>Human video works too</h3><p>Average success on the three coffee tasks under changed friction and softness, by source of unlabeled video:</p><div id="src"></div><p class="note">Table 2.</p></div></div>
+</div></section>
+
+<section class="band tint"><div class="in two">
+<div><h2>Does the gain come from the video?</h2><p>Partly. On full RoboCasa, supervising the inverse role with no video at all gives half a point. Pairing frames from unrelated clips, which destroys the motion, gives the same. Real transitions give 1.8 points.</p><p>The inferred action is also not a disguised copy of the next frame. Decoding the next frame from the action alone is worse than copying the current frame, and swapping in another clip’s action raises prediction error sevenfold.</p></div>
+<div><h3>Cosmos Policy on RoboCasa, 24 tasks × 50 trials</h3><div class="scroll"><table><thead><tr><th>Training variant</th><th>Success (%)</th></tr></thead><tbody>
+<tr><td>Policy and forward roles only</td><td>67.3 ± 0.7</td></tr><tr><td>All three roles, supervised</td><td>67.8 ± 0.7</td></tr><tr><td>Cycle on shuffled frame pairs</td><td>67.8 ± 0.1</td></tr><tr><td>Cycle on action-stripped demonstrations</td><td>68.6 ± 0.4</td></tr><tr><td><strong>ReCycle on human video (SSv2)</strong></td><td><strong>69.1 ± 0.5</strong></td></tr></tbody></table></div><p class="note" style="margin-top:12px">Mean ± standard deviation over 3 seeds (Table 14).</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Gains hold when the physics shifts</h2>
+<div class="two"><div><p>The policies were not trained for robustness. We changed friction, contact softness, damping and controller gain in the simulator and averaged over three settings of each. On RoboCasa, ReCycle is ahead in every family. On LIBERO the baseline is close to its ceiling and the differences are smaller, with damping a tie.</p>
+<div class="scroll"><table><thead><tr><th>Shift</th><th>RoboCasa</th><th>LIBERO</th></tr></thead><tbody><tr><td>Friction</td><td>74.9 → 77.6</td><td>95.3 → 97.0</td></tr><tr><td>Softness</td><td>74.9 → 77.5</td><td>96.5 → 97.2</td></tr><tr><td>Damping</td><td>72.9 → 77.4</td><td>82.7 → 82.7</td></tr><tr><td>Controller gain</td><td>29.4 → 31.4</td><td>47.8 → 50.0</td></tr></tbody></table></div><p class="note" style="margin-top:12px">Average success (%), Cosmos Policy → with ReCycle (Table 6).</p></div>
+<figure class="fig" style="margin:0"><img src="static/images/drawer.png" width="1500" height="375" alt="Two rows of simulation frames of a bowl being placed in a drawer: the baseline fails, ReCycle succeeds" loading="lazy"><figcaption class="note">LIBERO at doubled friction: the bowl sticks to the drawer lip. The baseline (top) times out; ReCycle (bottom) releases it cleanly.</figcaption></figure></div>
+<h3 style="margin-top:36px">Limits</h3><p>ReCycle needs a backbone with both an inverse and a forward path, and it depends on the supervised warm start. Mismatched video can hurt, as on the stove tasks. Choosing video by relevance is left to future work.</p>
+</div></section>
+
+<style>pre{background:var(--bg);padding:18px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 14px}</style>
+<footer class="band foot" id="cite"><div class="in"><h2>Cite</h2>
+<pre id="bib">@inproceedings{roy2027recycle,
+  title     = {ReCycle: Training Visuomotor Diffusion Policies on
+               Unlabeled Data with Cycle-Consistency},
+  author    = {Roy, Aniket and Zhang, Yichi and Le, Van Thanh and
+               Narayanan, Sriram and Gupta, Rajnish and Jiang, Ziyu and
+               Huang, Yu-Kai and Tasneem, Zaid and Chandraker, Manmohan},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}</pre><button id="copy">Copy BibTeX</button>
+<p class="note" style="margin-top:28px;color:inherit">Human video: Something-Something v2. Synthetic physics video: PhyCo.</p></div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), D=n=>'static/videos/'+n+'.mp4';
+const T={apple:{n:'Apple',p:'Pick up the red apple on the table and place it into the black bowl.',r:[80,60],
+ ours:['Bowl at the centre, apple in front of it','Bowl at the centre, apple to its left','Bowl centre-right, apple further left','Bowl on the right, apple near the left edge','Bowl near the front-left edge, apple on the far right','Bowl on the left, apple in front of it'],
+ cosmos:['Grasps the apple but never releases it into the bowl','Never approaches the apple; the arm hovers at the table edge','Places the apple on the table beside the bowl','Grasps the bowl instead of the apple','Drops the apple next to the bowl']},
+cube:{n:'Cube',p:'Pick up the cube and place it on the black patch on the table.',r:[65,50],
+ ours:['Patch on the right, cube on the far right','Patch at the centre, cube on the right','Patch at the centre, cube to its right','Patch at the centre, cube on the far right','Patch on the right, cube behind it','Patch on the right, cube in front of it'],
+ cosmos:['Pushes the cube toward the far edge, never lifts it','Overshoots the cube and searches past it','Drags the cube to the table corner instead of the patch','Makes no attempt to reach the cube','Reaches the cube but never carries it to the patch']},
+food:{n:'Food',p:'Pick up the orangish food item and place it into the wooden basket.',r:[75,55],
+ ours:['Basket centre-left, food item in front','Basket at the front right, food item at the centre','Basket on the right, food item on the left','Basket on the right, food item at the front','Basket at the back, food item at the front','Basket centre-back, food item front-left'],
+ cosmos:['Makes no attempt to reach the food item','Drops the food item beside the basket','Releases the food item on the table short of the basket','Fails to grasp the food item','Misses the basket on release']}};
+let task='apple',speed=4,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,seen=false;const ep={ours:0,cosmos:0};
+const vids=['ours','cosmos'].map(m=>$('#'+m+' video'));
+const go=()=>{vids.forEach(v=>{v.defaultPlaybackRate=v.playbackRate=speed;playing&&seen?v.play().catch(()=>{}):v.pause()});$('#pp').textContent=playing?'Pause':'Play'};
+function show(m){const t=T[task],b=$('#'+m),v=$('video',b),n=task+'_'+m+'_0'+(ep[m]+1);v.poster='static/images/'+n+'.jpg';v.src=D(n);$('h3 span',b).textContent=t.r[m==='ours'?0:1]+'% success';
+ $('.cap',b).textContent=t[m][ep[m]];$('.eps',b).innerHTML=t[m].map((c,i)=>`<button aria-pressed="${i===ep[m]}" aria-label="Episode ${i+1}: ${c}" data-i="${i}">${i+1}</button>`).join('')}
+function all(){$('#tasks').innerHTML=Object.keys(T).map(k=>`<button data-t="${k}" aria-pressed="${k===task}">${T[k].n}</button>`).join('');$('#speeds').innerHTML=[1,2,4,8].map(s=>`<button data-s="${s}" aria-pressed="${s===speed}" aria-label="${s} times speed">${s}×</button>`).join('');$('#prompt').innerHTML='Instruction: <strong>'+T[task].p+'</strong>'}
+all();show('ours');show('cosmos');
+$('#tasks').onclick=e=>{const k=e.target.dataset.t;if(!k)return;task=k;ep.ours=ep.cosmos=0;all();show('ours');show('cosmos');go();$(`[data-t=${k}]`).focus()};
+$('#speeds').onclick=e=>{const s=+e.target.dataset.s;if(!s)return;speed=s;all();go();$(`[data-s="${s}"]`).focus()};
+$('#pp').onclick=()=>{playing=!playing;go()};
+['ours','cosmos'].forEach(m=>$('#'+m+' .eps').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;ep[m]=+i;show(m);go();$(`#${m} [data-i="${i}"]`).focus()});
+new IntersectionObserver(x=>{seen=x[0].isIntersecting;go()},{threshold:.15}).observe($('.play'));
+if(!playing)document.querySelectorAll('.strip video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
+const bar=(v,c)=>`<div class="b ${c}"><i style="width:${v*.78}%"></i>${v.toFixed(1)}</div>`;
+const pair=(id,a)=>$(id).innerHTML=a.map(([l,s,b,o])=>`<div class="hb"><div class="l">${l}<small>${s}</small></div><div>${bar(b,'')}${bar(o,'o')}</div></div>`).join('');
+const one=(id,a)=>$(id).innerHTML=a.map(([l,s,v,c])=>`<div class="hb"><div class="l">${l}<small>${s}</small></div><div>${bar(v,c)}</div></div>`).join('');
+pair('#full',[['Cosmos Policy','RoboCasa, 24 tasks',67.3,69.1],['Cosmos Policy','LIBERO-10, 10 tasks',94.3,98.0],['UVA','LIBERO-10, 10 tasks',85.0,88.5],['Video Policy','RoboCasa, 24 tasks',43.0,47.9]]);
+pair('#real',[['Apple into bowl','Cosmos Policy',60,80],['Cube onto patch','Cosmos Policy',50,65],['Food into basket','Cosmos Policy',55,75]]);
+one('#abl',[['Demonstrations only','baseline',73.75,''],['+ cycle loss','from step zero',40.3,'n'],['+ warm start','40k steps',62.18,'n'],['+ latent mixup','',78.5,'o'],['+ reweighting','full ReCycle',79.17,'o']]);
+one('#src',[['No video','baseline',57.22,''],['PhyCo','synthetic physics',69.44,'o'],['LIBERO','other robot data',70.56,'o'],['SSv2','human hands',75,'o']]);
+$('#sub').innerHTML=[['Cosmos Policy','LIBERO-10','all 10 tasks','91.7 ± 2.8','94.4 ± 3.2','+2.7'],['Cosmos Policy','RoboCasa','all 24 tasks','73.75 ± 3.1','79.17 ± 2.4','+5.4'],['UVA','LIBERO-10','3 tasks','36.1 ± 4.5','43.9 ± 4.8','+7.8'],['UVA','RoboCasa','3 tasks','15.0 ± 2.8','23.3 ± 4.1','+8.3'],['Video Policy','LIBERO-10','3 tasks','26.7 ± 4.1','66.7 ± 6.7','+40.0'],['Video Policy','RoboCasa','3 tasks','42.2 ± 2.4','56.1 ± 3.3','+13.9']].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+$('#div').innerHTML=[['Coffee',26.67],['Sink',20],['Pick & place',3.75],['Door',0],['Microwave',0],['Drawer',-5],['Stove',-15]].map(([l,v])=>{const w=Math.abs(v)*1.7,x=v<0?38-w:38;return `<div class="dv"><div>${l.replace('&','&amp;')}</div><div class="t"><i class="${v<0?'n':''}" style="left:${x}%;width:${w}%"></i><span style="${v<0?`right:${100-x}%;margin-right:6px`:`left:${x+w}%;margin-left:8px`}">${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(1)}</span></div></div>`}).join('');
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#bib').textContent);e.target.textContent='Copied'}catch{const s=getSelection();s.selectAllChildren($('#bib'));e.target.textContent='Selected, press copy'}setTimeout(()=>e.target.textContent='Copy BibTeX',2000)};
+}
+</script>
+</body>
+</html>
